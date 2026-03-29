@@ -1,0 +1,32 @@
+{
+    "name": "தமிழ்மண் இதழ்",
+    "short_name": "தமிழ்மண்",
+    "description": "தமிழ்மண் மாத இதழ் — Tamil Monthly Magazine",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#FFFDF7",
+    "theme_color": "#8B0000",
+    "orientation": "portrait-primary",
+    "lang": "ta",
+    "dir": "ltr",
+    "icons": [
+        { "src": "/icons/icon-72x72.png", "sizes": "72x72", "type": "image/png" },
+        { "src": "/icons/icon-96x96.png", "sizes": "96x96", "type": "image/png" },
+        { "src": "/icons/icon-128x128.png", "sizes": "128x128", "type": "image/png" },
+        { "src": "/icons/icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+        { "src": "/icons/icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    ],
+    "categories": ["news", "magazines"],
+    "shortcuts": [
+        {
+            "name": "சமீபத்திய கட்டுரைகள்",
+            "url": "/",
+            "description": "முகப்புப் பக்கம்"
+        },
+        {
+            "name": "இதழ்கள்",
+            "url": "/idhazh",
+            "description": "அனைத்து மாத இதழ்கள்"
+        }
+    ]
+}
