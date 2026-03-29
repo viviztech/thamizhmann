@@ -108,54 +108,57 @@ class IssueResource extends Resource
                         ]),
 
                     Forms\Components\Tabs\Tab::make('SEO')
-                        ->relationship('seoMeta')
                         ->schema([
-                            Forms\Components\TextInput::make('meta_title')
-                                ->label('Meta தலைப்பு')
-                                ->maxLength(70)
-                                ->helperText('Max 60 characters recommended'),
+                            Forms\Components\Section::make()
+                                ->relationship('seoMeta')
+                                ->schema([
+                                    Forms\Components\TextInput::make('meta_title')
+                                        ->label('Meta தலைப்பு')
+                                        ->maxLength(70)
+                                        ->helperText('Max 60 characters recommended'),
 
-                            Forms\Components\Textarea::make('meta_description')
-                                ->label('Meta விளக்கம்')
-                                ->rows(3)
-                                ->maxLength(160)
-                                ->helperText('Max 155 characters recommended'),
+                                    Forms\Components\Textarea::make('meta_description')
+                                        ->label('Meta விளக்கம்')
+                                        ->rows(3)
+                                        ->maxLength(160)
+                                        ->helperText('Max 155 characters recommended'),
 
-                            Forms\Components\TextInput::make('meta_keywords')
-                                ->label('Meta குறிச்சொற்கள்')
-                                ->helperText('Comma-separated Tamil keywords'),
+                                    Forms\Components\TextInput::make('meta_keywords')
+                                        ->label('Meta குறிச்சொற்கள்')
+                                        ->helperText('Comma-separated Tamil keywords'),
 
-                            Forms\Components\TextInput::make('focus_keyword')
-                                ->label('கவனம் குறிச்சொல்'),
+                                    Forms\Components\TextInput::make('focus_keyword')
+                                        ->label('கவனம் குறிச்சொல்'),
 
-                            Forms\Components\TextInput::make('og_title')
-                                ->label('OG தலைப்பு'),
+                                    Forms\Components\TextInput::make('og_title')
+                                        ->label('OG தலைப்பு'),
 
-                            Forms\Components\Textarea::make('og_description')
-                                ->label('OG விளக்கம்')
-                                ->rows(2),
+                                    Forms\Components\Textarea::make('og_description')
+                                        ->label('OG விளக்கம்')
+                                        ->rows(2),
 
-                            Forms\Components\FileUpload::make('og_image')
-                                ->label('OG படம்')
-                                ->image(),
+                                    Forms\Components\FileUpload::make('og_image')
+                                        ->label('OG படம்')
+                                        ->image(),
 
-                            Forms\Components\TextInput::make('canonical_url')
-                                ->label('Canonical URL')
-                                ->url(),
+                                    Forms\Components\TextInput::make('canonical_url')
+                                        ->label('Canonical URL')
+                                        ->url(),
 
-                            Forms\Components\Select::make('robots')
-                                ->label('Robots')
-                                ->options([
-                                    'index,follow' => 'index, follow',
-                                    'noindex,follow' => 'noindex, follow',
-                                    'index,nofollow' => 'index, nofollow',
-                                    'noindex,nofollow' => 'noindex, nofollow',
-                                ])
-                                ->default('index,follow'),
+                                    Forms\Components\Select::make('robots')
+                                        ->label('Robots')
+                                        ->options([
+                                            'index,follow' => 'index, follow',
+                                            'noindex,follow' => 'noindex, follow',
+                                            'index,nofollow' => 'index, nofollow',
+                                            'noindex,nofollow' => 'noindex, nofollow',
+                                        ])
+                                        ->default('index,follow'),
 
-                            Forms\Components\Placeholder::make('ai_info')
-                                ->label('')
-                                ->content('AI SEO உருவாக்க மேலே உள்ள "AI SEO உருவாக்கு" பொத்தானை அழுத்தவும்.'),
+                                    Forms\Components\Placeholder::make('ai_info')
+                                        ->label('')
+                                        ->content('AI SEO உருவாக்க மேலே உள்ள "AI SEO உருவாக்கு" பொத்தானை அழுத்தவும்.'),
+                                ]),
                         ]),
                 ])
                 ->columnSpanFull(),
