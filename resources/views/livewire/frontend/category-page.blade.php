@@ -45,7 +45,7 @@
     <div class="max-w-7xl mx-auto px-4 py-10">
         @if($articles->isEmpty())
         <div class="text-center py-24">
-            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#F3EDE5] dark:bg-[#1A1A1A] mb-5">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#F3EDE5] dark:bg-[#1E2D45] mb-5">
                 <svg class="w-8 h-8 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                 </svg>
@@ -58,7 +58,7 @@
         @php $first = $articles->first(); $rest = $articles->slice(1); @endphp
 
         <div class="mb-10">
-            <article class="group grid grid-cols-1 md:grid-cols-2 gap-0 rounded-2xl overflow-hidden bg-white dark:bg-[#111111] border border-[#E8E4DE] dark:border-[#2A2A2A] shadow-sm hover:shadow-xl transition-shadow">
+            <article class="group grid grid-cols-1 md:grid-cols-2 gap-0 rounded-2xl overflow-hidden bg-white dark:bg-[#0F1E35] border border-[#E8E4DE] dark:border-[#1A2E4A] shadow-sm hover:shadow-xl transition-shadow">
                 @if($first->getFirstMediaUrl('featured_image'))
                 <a href="{{ route('articles.show', $first->slug) }}" class="block overflow-hidden md:h-80">
                     <img src="{{ $first->getFirstMediaUrl('featured_image') }}"
@@ -101,6 +101,11 @@
             </article>
         </div>
 
+        {{-- Between Articles Ad --}}
+        <div class="mb-8">
+            <x-ad-slot ad-slot="between_articles" class="flex justify-center" />
+        </div>
+
         {{-- Rest — 3 column grid --}}
         @if($rest->isNotEmpty())
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -113,7 +118,7 @@
         {{-- Pagination --}}
         @if($articles->hasPages())
         <div class="mt-12 flex justify-center">
-            <div class="inline-flex items-center gap-1 rounded-xl bg-white dark:bg-[#111111] border border-[#E8E4DE] dark:border-[#2A2A2A] shadow-sm px-2 py-2">
+            <div class="inline-flex items-center gap-1 rounded-xl bg-white dark:bg-[#0F1E35] border border-[#E8E4DE] dark:border-[#1A2E4A] shadow-sm px-2 py-2">
                 {{ $articles->links() }}
             </div>
         </div>

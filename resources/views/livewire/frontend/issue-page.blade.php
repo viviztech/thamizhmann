@@ -2,7 +2,7 @@
     {{-- ═══════════════════════════════════════════════
          HEADER
     ═══════════════════════════════════════════════ --}}
-    <div class="bg-gradient-to-br from-[#0F0F0F] to-[#1A0000] text-white">
+    <div class="bg-gradient-to-br from-[#0A1628] to-[#0D1F3C] text-white">
         <div class="max-w-7xl mx-auto px-4 py-12">
             <nav class="flex items-center gap-1.5 text-xs text-white/40 font-inter mb-5">
                 <a href="{{ route('home') }}" class="hover:text-white/70 transition-colors">முகப்பு</a>
@@ -33,7 +33,7 @@
         <div class="flex items-center gap-2 mb-8 overflow-x-auto pb-1">
             <span class="text-xs font-bold uppercase tracking-wider text-[#9CA3AF] font-inter flex-shrink-0 mr-1">ஆண்டு:</span>
             @foreach($years as $year)
-            <button class="flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold font-inter border-2 border-[#E8E4DE] dark:border-[#2A2A2A] hover:border-[#8B0000] hover:text-[#8B0000] dark:hover:border-[#C41E3A] dark:hover:text-[#C41E3A] transition-colors">
+            <button class="flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-semibold font-inter border-2 border-[#E8E4DE] dark:border-[#1A2E4A] hover:border-[#8B0000] hover:text-[#8B0000] dark:hover:border-[#C41E3A] dark:hover:text-[#C41E3A] transition-colors">
                 {{ $year }}
             </button>
             @endforeach
@@ -42,7 +42,7 @@
 
         @if($issues->isEmpty())
         <div class="text-center py-24">
-            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#F3EDE5] dark:bg-[#1A1A1A] mb-5">
+            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#F3EDE5] dark:bg-[#1E2D45] mb-5">
                 <svg class="w-8 h-8 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
                 </svg>
@@ -56,7 +56,7 @@
         @if($issues->currentPage() === 1)
         <div class="mb-10">
             <a href="{{ route('issues.show', $latest->slug) }}" class="group block">
-                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0F0F0F] to-[#1A0000] shadow-xl">
+                <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#0A1628] to-[#0D1F3C] shadow-xl">
                     <div class="flex flex-col md:flex-row">
                         {{-- Cover --}}
                         <div class="md:w-56 flex-shrink-0">

@@ -9,7 +9,7 @@
             <img src="{{ $this->article->getFirstMediaUrl('featured_image') }}"
                  alt="{{ $this->article->title }}"
                  class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#0F0F0F] via-[#0F0F0F]/60 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A1628] via-[#0A1628]/60 to-transparent"></div>
 
             {{-- Breadcrumb inside hero --}}
             <div class="absolute top-6 left-0 right-0 px-4">
@@ -55,7 +55,7 @@
         </div>
         @else
         {{-- No image — maroon header --}}
-        <div class="bg-gradient-to-br from-[#0F0F0F] to-[#1A0000] py-16 px-4">
+        <div class="bg-gradient-to-br from-[#0A1628] to-[#0D1F3C] py-16 px-4">
             <div class="max-w-4xl mx-auto">
                 <nav class="flex items-center gap-1.5 text-xs text-white/50 font-inter mb-6">
                     <a href="{{ route('home') }}" class="hover:text-white">முகப்பு</a>
@@ -90,7 +90,7 @@
     <div class="max-w-4xl mx-auto px-4">
 
         {{-- Meta bar --}}
-        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 py-5 border-b border-[#E8E4DE] dark:border-[#2A2A2A]">
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 py-5 border-b border-[#E8E4DE] dark:border-[#1A2E4A]">
             @if($this->article->author)
             <div class="flex items-center gap-2">
                 <div class="w-8 h-8 rounded-full bg-[#8B0000]/10 flex items-center justify-center">
@@ -129,7 +129,7 @@
             @if($this->article->tags->isNotEmpty())
             <div class="flex flex-wrap gap-1.5 ml-auto">
                 @foreach($this->article->tags as $tag)
-                <span class="text-xs px-2.5 py-1 bg-[#F3EDE5] dark:bg-[#2A2A2A] text-[#6B7280] dark:text-[#9CA3AF] rounded-full font-inter">
+                <span class="text-xs px-2.5 py-1 bg-[#F3EDE5] dark:bg-[#1A2E4A] text-[#6B7280] dark:text-[#9CA3AF] rounded-full font-inter">
                     #{{ $tag->name }}
                 </span>
                 @endforeach
@@ -138,7 +138,7 @@
         </div>
 
         {{-- Share strip --}}
-        <div class="flex items-center gap-3 py-4 border-b border-[#E8E4DE] dark:border-[#2A2A2A]">
+        <div class="flex items-center gap-3 py-4 border-b border-[#E8E4DE] dark:border-[#1A2E4A]">
             <span class="text-xs font-bold uppercase tracking-widest text-[#9CA3AF] font-inter mr-1">பகிர்:</span>
             <a href="https://wa.me/?text={{ urlencode($this->article->title . ' — ' . request()->url()) }}"
                target="_blank" rel="noopener"
@@ -158,7 +158,7 @@
             </a>
             <a href="https://twitter.com/intent/tweet?text={{ urlencode($this->article->title) }}&url={{ urlencode(request()->url()) }}"
                target="_blank" rel="noopener"
-               class="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#000000]/10 dark:bg-white/10 text-[#000000] dark:text-white hover:bg-[#000000]/20 transition-colors font-inter">
+               class="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full bg-[#060E1C]/10 dark:bg-white/10 text-[#060E1C] dark:text-white hover:bg-[#060E1C]/20 transition-colors font-inter">
                 <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.748l7.73-8.835L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                 </svg>
@@ -183,10 +183,15 @@
         </div>
         @endif
 
+        {{-- Inline Ad (before article body) --}}
+        <div class="my-6">
+            <x-ad-slot ad-slot="article_inline" class="flex justify-center" />
+        </div>
+
         {{-- Article Body --}}
         <div class="article-body prose-tamil max-w-none py-4
-                    text-[#1A1A1A] dark:text-[#E5E0DA]
-                    [&_h2]:text-2xl [&_h2]:font-tamil-serif [&_h2]:font-black [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-[#1A1A1A] dark:[&_h2]:text-white [&_h2]:border-l-4 [&_h2]:border-[#8B0000] [&_h2]:pl-4
+                    text-[#1E2D45] dark:text-[#E5E0DA]
+                    [&_h2]:text-2xl [&_h2]:font-tamil-serif [&_h2]:font-black [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-[#1E2D45] dark:[&_h2]:text-white [&_h2]:border-l-4 [&_h2]:border-[#8B0000] [&_h2]:pl-4
                     [&_h3]:text-xl [&_h3]:font-tamil-serif [&_h3]:font-bold [&_h3]:mt-8 [&_h3]:mb-3
                     [&_p]:leading-[1.95] [&_p]:mb-5 [&_p]:text-[1.05rem]
                     [&_blockquote]:border-l-4 [&_blockquote]:border-[#C4A44B] [&_blockquote]:pl-5 [&_blockquote]:my-8 [&_blockquote]:italic [&_blockquote]:text-[#6B7280] dark:[&_blockquote]:text-[#9CA3AF]
@@ -194,13 +199,13 @@
                     [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-2 [&_ol]:mb-5
                     [&_a]:text-[#8B0000] dark:[&_a]:text-[#C41E3A] [&_a]:underline [&_a]:decoration-[#8B0000]/30 hover:[&_a]:decoration-[#8B0000]
                     [&_img]:rounded-xl [&_img]:shadow-md [&_img]:my-8
-                    [&_strong]:font-bold [&_strong]:text-[#1A1A1A] dark:[&_strong]:text-white">
+                    [&_strong]:font-bold [&_strong]:text-[#1E2D45] dark:[&_strong]:text-white">
             {!! $this->article->body !!}
         </div>
 
         {{-- Issue link --}}
         @if($this->article->issue)
-        <div class="my-8 flex items-start gap-4 p-5 rounded-2xl bg-gradient-to-r from-[#F9F6F2] to-[#F3EDE5] dark:from-[#111111] dark:to-[#1A1A1A] border border-[#E8E4DE] dark:border-[#2A2A2A]">
+        <div class="my-8 flex items-start gap-4 p-5 rounded-2xl bg-gradient-to-r from-[#F9F6F2] to-[#F3EDE5] dark:from-[#0F1E35] dark:to-[#1E2D45] border border-[#E8E4DE] dark:border-[#1A2E4A]">
             <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-[#8B0000]/10 flex items-center justify-center">
                 <svg class="w-5 h-5 text-[#8B0000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
@@ -219,12 +224,17 @@
         </div>
         @endif
 
+        {{-- After Article Ad --}}
+        <div class="my-6">
+            <x-ad-slot ad-slot="article_after" class="flex justify-center" />
+        </div>
+
         {{-- Bottom share + tags --}}
-        <div class="py-8 border-t border-[#E8E4DE] dark:border-[#2A2A2A] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="py-8 border-t border-[#E8E4DE] dark:border-[#1A2E4A] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             @if($this->article->tags->isNotEmpty())
             <div class="flex flex-wrap gap-2">
                 @foreach($this->article->tags as $tag)
-                <span class="text-sm px-4 py-1.5 bg-[#F3EDE5] dark:bg-[#1A1A1A] text-[#6B7280] dark:text-[#9CA3AF] rounded-full border border-[#E8E4DE] dark:border-[#2A2A2A] font-inter">
+                <span class="text-sm px-4 py-1.5 bg-[#F3EDE5] dark:bg-[#1E2D45] text-[#6B7280] dark:text-[#9CA3AF] rounded-full border border-[#E8E4DE] dark:border-[#1A2E4A] font-inter">
                     #{{ $tag->name }}
                 </span>
                 @endforeach
@@ -241,7 +251,7 @@
          RELATED ARTICLES
     ═══════════════════════════════════════════════ --}}
     @if($relatedArticles->isNotEmpty())
-    <section class="bg-[#F9F6F2] dark:bg-[#0A0A0A] mt-4 py-12">
+    <section class="bg-[#F9F6F2] dark:bg-[#071020] mt-4 py-12">
         <div class="max-w-6xl mx-auto px-4">
             <div class="flex items-center gap-2 mb-8">
                 <span class="w-3 h-3 bg-[#8B0000] rounded-sm rotate-45"></span>

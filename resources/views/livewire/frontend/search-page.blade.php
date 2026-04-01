@@ -3,7 +3,7 @@
     {{-- ═══════════════════════════════════════════════
          SEARCH HEADER
     ═══════════════════════════════════════════════ --}}
-    <div class="bg-[#F9F6F2] dark:bg-[#0A0A0A] border-b border-[#E8E4DE] dark:border-[#2A2A2A]">
+    <div class="bg-[#F9F6F2] dark:bg-[#071020] border-b border-[#E8E4DE] dark:border-[#1A2E4A]">
         <div class="max-w-4xl mx-auto px-4 py-10">
             <h1 class="text-2xl font-tamil-serif font-black mb-6 text-center">
                 @if($query)
@@ -25,7 +25,7 @@
                     wire:model.live.debounce.300ms="query"
                     type="text"
                     placeholder="தலைப்பு, கட்டுரை தேடுக..."
-                    class="w-full pl-12 pr-5 py-4 text-lg rounded-2xl border-2 border-[#E8E4DE] dark:border-[#2A2A2A] bg-white dark:bg-[#111111] focus:outline-none focus:border-[#8B0000] dark:focus:border-[#C41E3A] font-tamil shadow-sm transition-colors"
+                    class="w-full pl-12 pr-5 py-4 text-lg rounded-2xl border-2 border-[#E8E4DE] dark:border-[#1A2E4A] bg-white dark:bg-[#0F1E35] focus:outline-none focus:border-[#8B0000] dark:focus:border-[#C41E3A] font-tamil shadow-sm transition-colors"
                     autofocus
                 >
                 @if($query)
@@ -48,7 +48,7 @@
         @if(strlen($query) < 2)
         {{-- Empty state --}}
         <div class="text-center py-20">
-            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#F3EDE5] dark:bg-[#1A1A1A] mb-6">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#F3EDE5] dark:bg-[#1E2D45] mb-6">
                 <svg class="w-10 h-10 text-[#C4A44B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
@@ -60,7 +60,7 @@
         @elseif($articles->isEmpty() && $issues->isEmpty())
         {{-- No results --}}
         <div class="text-center py-20">
-            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#F3EDE5] dark:bg-[#1A1A1A] mb-6">
+            <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#F3EDE5] dark:bg-[#1E2D45] mb-6">
                 <svg class="w-10 h-10 text-[#9CA3AF]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                 </svg>

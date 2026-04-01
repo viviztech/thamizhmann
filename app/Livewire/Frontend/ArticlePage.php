@@ -13,19 +13,14 @@ class ArticlePage extends Component
 {
     public Article $article;
 
-    public function boot(MetaTagsService $metaTagsService): void
-    {
-        if ($this->article->exists) {
-            $metaTagsService->setArticleMeta($this->article);
-        }
-    }
-
-    public function mount(string $slug): void
+    public function mount(string $slug, MetaTagsService $metaTagsService): void
     {
         $this->article = Article::published()
             ->with(['category', 'author', 'issue', 'tags', 'seoMeta'])
             ->where('slug', $slug)
             ->firstOrFail();
+
+        $metaTagsService->setArticleMeta($this->article);
 
         // Track view
         ArticleView::create([

@@ -16,18 +16,13 @@ class CategoryPage extends Component
 
     public Category $category;
 
-    public function boot(MetaTagsService $metaTagsService): void
-    {
-        if ($this->category->exists) {
-            $metaTagsService->setCategoryMeta($this->category);
-        }
-    }
-
-    public function mount(string $slug): void
+    public function mount(string $slug, MetaTagsService $metaTagsService): void
     {
         $this->category = Category::where('slug', $slug)
             ->where('is_active', true)
             ->firstOrFail();
+
+        $metaTagsService->setCategoryMeta($this->category);
     }
 
     public function render()

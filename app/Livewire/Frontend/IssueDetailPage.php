@@ -12,19 +12,14 @@ class IssueDetailPage extends Component
 {
     public Issue $issue;
 
-    public function boot(MetaTagsService $metaTagsService): void
-    {
-        if ($this->issue->exists) {
-            $metaTagsService->setIssueMeta($this->issue);
-        }
-    }
-
-    public function mount(string $slug): void
+    public function mount(string $slug, MetaTagsService $metaTagsService): void
     {
         $this->issue = Issue::published()
             ->with(['articles.category', 'seoMeta'])
             ->where('slug', $slug)
             ->firstOrFail();
+
+        $metaTagsService->setIssueMeta($this->issue);
     }
 
     public function downloadPdf(): void

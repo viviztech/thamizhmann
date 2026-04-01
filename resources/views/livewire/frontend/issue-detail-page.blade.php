@@ -2,7 +2,7 @@
     {{-- ═══════════════════════════════════════════════
          ISSUE HERO
     ═══════════════════════════════════════════════ --}}
-    <div class="bg-gradient-to-br from-[#0F0F0F] via-[#150000] to-[#1A0000] text-white">
+    <div class="bg-gradient-to-br from-[#0A1628] via-[#150000] to-[#0D1F3C] text-white">
         <div class="max-w-7xl mx-auto px-4 py-14">
             {{-- Breadcrumb --}}
             <nav class="flex items-center gap-1.5 text-xs text-white/40 font-inter mb-7">
@@ -101,7 +101,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             @foreach($this->issue->articles as $article)
             <a href="{{ route('articles.show', $article->slug) }}"
-               class="group flex gap-4 p-4 rounded-xl bg-white dark:bg-[#111111] border border-[#E8E4DE] dark:border-[#2A2A2A] hover:border-[#8B0000] dark:hover:border-[#C41E3A] hover:shadow-md transition-all">
+               class="group flex gap-4 p-4 rounded-xl bg-white dark:bg-[#0F1E35] border border-[#E8E4DE] dark:border-[#1A2E4A] hover:border-[#8B0000] dark:hover:border-[#C41E3A] hover:shadow-md transition-all">
                 @if($article->getFirstMediaUrl('featured_image'))
                 <img src="{{ $article->getFirstMediaUrl('featured_image') }}"
                      alt="{{ $article->title }}"

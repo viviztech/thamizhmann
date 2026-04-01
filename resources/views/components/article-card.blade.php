@@ -1,6 +1,6 @@
 @props(['article', 'size' => 'normal'])
 
-<article class="group bg-white dark:bg-[#111111] rounded-2xl overflow-hidden border border-[#E8E4DE] dark:border-[#2A2A2A] hover:border-[#D1C8BF] dark:hover:border-[#3A3A3A] hover:shadow-lg transition-all duration-300 flex flex-col">
+<article class="group bg-white dark:bg-[#0F1E35] rounded-2xl overflow-hidden border border-[#E8E4DE] dark:border-[#1A2E4A] hover:border-[#D1C8BF] dark:hover:border-[#1E3A5F] hover:shadow-lg transition-all duration-300 flex flex-col">
 
     {{-- Thumbnail --}}
     <a href="{{ route('articles.show', $article->slug) }}" class="block overflow-hidden flex-shrink-0">
@@ -45,7 +45,7 @@
         @endif
 
         {{-- Footer --}}
-        <div class="flex items-center justify-between pt-3 border-t border-[#F3EDE5] dark:border-[#1A1A1A] text-xs text-[#9CA3AF] font-inter">
+        <div class="flex items-center justify-between pt-3 border-t border-[#F3EDE5] dark:border-[#1E2D45] text-xs text-[#9CA3AF] font-inter">
             <span class="font-medium text-[#6B7280] dark:text-[#9CA3AF] truncate max-w-[120px]">{{ $article->author->name ?? '' }}</span>
             <div class="flex items-center gap-3 flex-shrink-0">
                 @if($article->published_at)

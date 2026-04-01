@@ -32,7 +32,7 @@
     ═══════════════════════════════════════════════ --}}
     @if($latestIssue)
     <section class="relative overflow-hidden">
-        <div class="absolute inset-0 bg-gradient-to-br from-[#0F0F0F] via-[#1A0000] to-[#8B0000]"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-[#0A1628] via-[#0D1F3C] to-[#8B0000]"></div>
         {{-- background texture --}}
         <div class="absolute inset-0 opacity-5"
              style="background-image: url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")">
@@ -88,6 +88,11 @@
     </section>
     @endif
 
+    {{-- Header Banner Ad (Leaderboard) --}}
+    <div class="max-w-7xl mx-auto px-4 pt-6">
+        <x-ad-slot ad-slot="header_banner" class="flex justify-center" />
+    </div>
+
     {{-- ═══════════════════════════════════════════════
          MAIN CONTENT GRID
     ═══════════════════════════════════════════════ --}}
@@ -101,7 +106,7 @@
                     <span class="w-3 h-3 bg-[#8B0000] rounded-sm rotate-45"></span>
                     <h2 class="text-xs font-bold uppercase tracking-widest text-[#8B0000] dark:text-[#C41E3A] font-inter">சிறப்பு கட்டுரை</h2>
                 </div>
-                <article class="group relative overflow-hidden rounded-2xl bg-white dark:bg-[#111111] shadow-sm hover:shadow-xl transition-all duration-300 border border-[#E8E4DE]/60 dark:border-[#2A2A2A]">
+                <article class="group relative overflow-hidden rounded-2xl bg-white dark:bg-[#0F1E35] shadow-sm hover:shadow-xl transition-all duration-300 border border-[#E8E4DE]/60 dark:border-[#1A2E4A]">
                     @if($featuredArticle->getFirstMediaUrl('featured_image'))
                     <a href="{{ route('articles.show', $featuredArticle->slug) }}" class="block overflow-hidden">
                         <img src="{{ $featuredArticle->getFirstMediaUrl('featured_image') }}"
@@ -136,7 +141,7 @@
                             {{ $featuredArticle->excerpt }}
                         </p>
                         @endif
-                        <div class="flex items-center justify-between pt-4 border-t border-[#E8E4DE] dark:border-[#2A2A2A]">
+                        <div class="flex items-center justify-between pt-4 border-t border-[#E8E4DE] dark:border-[#1A2E4A]">
                             <div class="flex items-center gap-2">
                                 <div class="w-8 h-8 bg-[#8B0000]/10 rounded-full flex items-center justify-center">
                                     <svg class="w-4 h-4 text-[#8B0000]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -178,7 +183,7 @@
                     <div class="space-y-1">
                         @foreach($recentArticles->take(4) as $article)
                         <a href="{{ route('articles.show', $article->slug) }}"
-                           class="flex gap-4 p-4 rounded-xl hover:bg-[#F9F6F2] dark:hover:bg-[#111111] transition-colors group border border-transparent hover:border-[#E8E4DE] dark:hover:border-[#2A2A2A]">
+                           class="flex gap-4 p-4 rounded-xl hover:bg-[#F9F6F2] dark:hover:bg-[#0F1E35] transition-colors group border border-transparent hover:border-[#E8E4DE] dark:hover:border-[#1A2E4A]">
                             @if($article->getFirstMediaUrl('featured_image'))
                             <img src="{{ $article->getFirstMediaUrl('featured_image') }}"
                                  alt="{{ $article->title }}"
@@ -209,8 +214,11 @@
                     </div>
                 </div>
 
+                {{-- Sidebar Top Ad --}}
+                <x-ad-slot ad-slot="sidebar_top" />
+
                 {{-- Divider --}}
-                <div class="border-t-2 border-[#F3EDE5] dark:border-[#1A1A1A]"></div>
+                <div class="border-t-2 border-[#F3EDE5] dark:border-[#1E2D45]"></div>
 
                 {{-- Trending --}}
                 <div>
@@ -245,6 +253,10 @@
                         @endforeach
                     </ol>
                 </div>
+
+                {{-- Sidebar Bottom Ad --}}
+                <x-ad-slot ad-slot="sidebar_bottom" />
+
             </div>
 
         </div>
@@ -269,8 +281,16 @@
             </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            @foreach($recentArticles->slice(3) as $article)
-            <x-article-card :article="$article" />
+            @foreach($recentArticles->slice(3) as $loop_article)
+            <x-article-card :article="$loop_article" />
+            @if($loop->iteration === 3)
+            </div>
+            {{-- Between Articles Ad (full width) --}}
+            <div class="my-4">
+                <x-ad-slot ad-slot="between_articles" class="flex justify-center" />
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            @endif
             @endforeach
         </div>
     </section>
